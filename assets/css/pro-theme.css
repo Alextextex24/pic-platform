@@ -1,0 +1,50 @@
+/* Estilos opcionales cuando el Paquete PRO está activo en {PIC} */
+
+.pic-pro-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, var(--pic-primary), var(--pic-accent));
+  color: #ffffff;
+}
+
+.pic-pro-card {
+  border-top: 4px solid var(--pic-accent);
+}
+
+/* Barras de progreso para encuestas en vivo y metas comunitarias */
+.pic-pro-progress-track {
+  width: 100%;
+  height: 10px;
+  background-color: var(--pic-surface-alt);
+  border: 1px solid var(--pic-border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.pic-pro-progress-fill {
+  height: 100%;
+  background-color: var(--pic-accent);
+  transition: width 0.25s ease;
+}
+
+/* Ajuste limpio al imprimir o guardar credencial digital como PDF */
+@media print {
+  .pic-no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+  }
+
+  .pic-card {
+    box-shadow: none;
+  }
+}
