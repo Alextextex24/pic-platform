@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consulta / Auditoría — PIC</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../../assets/css/base.css" />
+</head>
+<body>
+  <main class="pic-container">
+    <!-- Barra superior -->
+    <section class="pic-card" style="margin-bottom: 20px;">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+        <div>
+          <span class="pic-badge pic-badge-warn">Modo Solo Lectura · Consulta</span>
+          <h1 style="margin-top: 8px; margin-bottom: 4px;">Consulta académica y seguimiento</h1>
+          <p id="infoSesionConsulta" class="pic-muted" style="margin: 0;">Cargando sesión de consulta...</p>
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <a class="pic-btn pic-btn-secondary" href="../../acceso.html">Cambiar rol / paquete</a>
+          <a class="pic-btn pic-btn-secondary" href="../../index.html">Inicio</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resumen de reglas y registros -->
+    <div class="pic-grid pic-grid-2">
+      <section class="pic-card">
+        <h2>Reglas activas del ciclo</h2>
+        <p class="pic-muted">Vista de consulta sin permisos de modificación.</p>
+        <div id="resumenReglasConsulta" class="pic-muted">Cargando reglas del ciclo...</div>
+      </section>
+
+      <section class="pic-card">
+        <h2>Última boleta y control registrados</h2>
+        <p class="pic-muted">Lectura rápida de seguimiento y estado de calificación.</p>
+        <div id="resumenRegistrosConsulta" class="pic-muted">Cargando registros...</div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module">
+    import { PIC_CONFIG } from '../../assets/js/config.js';
+
+    const sesionRaw = sessionStorage.getItem('pic_sesion_demo');
+    const sesion = sesionRaw ? JSON.parse(sesionRaw) : {
+      correo: 'consulta@demo.edu.mx',
+      rol: 'consulta',
+      paquete: PIC_CONFIG.plantelDemo.plan
+    };
+
+    document.getElementById('infoSesionConsulta').innerHTML =
+      `Usuario: <strong>${sesion.correo}</strong> · Rol: <strong>${sesion.rol}</strong> · Paquete: <span class="pic-badge pic-badge-ok">${(sesion.paquete || 'base').toUpperCase()}</span>`;
+
+    const reglasRaw = localStorage.getItem('pic_reglas_ciclo_demo');
+    const resumenReglas = document.getElementById('resumenReglasConsulta');
+    if (reglasRaw) {
+      const r = JSON.parse(reglasRaw);
+      resumenReglas.innerHTML = `
+        <p>Periodos configurados: <strong>${r.numPeriodos}</strong></p>
+        <p>Ventana de captura: <strong>${r.estadoVentana}</strong></p>
+        <p>Regla de faltas: <strong>${r.modoFaltas}</strong> (Máx. materia: <strong>${r.limiteMateria}</strong> · Total: <strong>${r.limiteTotal}</strong>)</p>
+        <p>Política ante reprobación: <strong>${r.consecuenciaReprobacion}</strong></p>
+      `;
+    } else {
+      resumenReglas.textContent = 'Aún no se han guardado reglas de ciclo en esta sesión de prueba.';
+    }
+
+    const boletaRaw = localStorage.getItem('pic_boleta_publicada_demo');
+    const controlRaw = localStorage.getItem('pic_control_borrador_demo');
+    const resumenRegistros = document.getElementById('resumenRegistrosConsulta');
+
+    const partes = [];
+    if (controlRaw) {
+      const c = JSON.parse(controlRaw);
+      partes.push(`<p>Control borrador: <strong>${c.alumno}</strong> · Nota: <strong>${c.nota}</strong> · Faltas: <strong>${c.faltas}</strong></p>`);
+    }
+    if (boletaRaw) {
+      const b = JSON.parse(boletaRaw);
+      partes.push(`<p>Boleta (${b.materia}, Periodo ${b.periodo}): <strong>${b.calificacionPeriodo}</strong> · Estado: <span class="pic-badge pic-badge-ok">${b.estado}</span></p>`);
+    }
+
+    resumenRegistros.innerHTML = partes.length
+      ? partes.join('')
+      : 'No hay registros de control ni boleta publicados todavía.';
+  </script>
+</body>
+</html>
