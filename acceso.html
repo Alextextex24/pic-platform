@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acceso — PIC</title>
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+</head>
+<body>
+  <main class="pic-container" style="max-width: 720px;">
+    <div style="margin-bottom: 16px;">
+      <a class="pic-btn pic-btn-secondary" href="index.html">← Volver al inicio</a>
+    </div>
+
+    <section class="pic-card">
+      <span class="pic-badge">Portal PIC · Acceso de prueba</span>
+      <h1 style="margin-top: 10px;">Iniciar sesión en el portal</h1>
+      <p class="pic-muted">
+        Selecciona el rol y el paquete contratado para simular el entorno del plantel antes de conectar autenticación real.
+      </p>
+
+      <form id="formAcceso">
+        <div class="pic-field">
+          <label for="correo">Correo institucional o usuario</label>
+          <input id="correo" type="email" placeholder="usuario@plantel.edu.mx" required />
+        </div>
+
+        <div class="pic-field">
+          <label for="rol">Rol en el sistema</label>
+          <select id="rol" required>
+            <option value="direccion">Dirección / Coordinación (Máster)</option>
+            <option value="docente">Docente / Asesor</option>
+            <option value="alumno">Alumno</option>
+            <option value="consulta">Consulta / Auditor (Paquete Intermedio / PRO)</option>
+          </select>
+        </div>
+
+        <div class="pic-field">
+          <label for="paquete">Paquete activo del plantel</label>
+          <select id="paquete">
+            <option value="base">Base</option>
+            <option value="intermedio">Intermedio</option>
+            <option value="pro">PRO (incluye QR/CSV, credenciales, encuestas y comunidad)</option>
+          </select>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px;">
+          <button class="pic-btn pic-btn-primary" type="submit">Entrar al panel</button>
+        </div>
+      </form>
+
+      <p id="estadoAcceso" class="pic-muted" style="margin-top: 16px;"></p>
+    </section>
+  </main>
+
+  <script type="module">
+    import { PIC_CONFIG } from './assets/js/config.js';
+    import { resolverModulosPlantel } from './assets/js/packages.js';
+
+    const form = document.getElementById('formAcceso');
+    const estado = document.getElementById('estadoAcceso');
+
+    const rutasPorRol = {
+      direccion: 'portales/direccion/index.html',
+      docente: 'portales/docente/index.html',
+      alumno: 'portales/alumno/index.html',
+      consulta: 'portales/consulta/index.html'
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const correo = document.getElementById('correo').value.trim();
+      const rol = document.getElementById('rol').value;
+      const paquete = document.getElementById('paquete').value;
+
+      const modulos = resolverModulosPlantel(paquete);
+      const sesionDemo = {
+        marca: PIC_CONFIG.marca,
+        plantelId: PIC_CONFIG.plantelDemo.plantelId,
+        correo,
+        rol,
+        paquete,
+        modulos
+      };
+
+      sessionStorage.setItem('pic_sesion_demo', JSON.stringify(sesionDemo));
+
+      const destino = rutasPorRol[rol];
+      estado.innerHTML = `Sesión guardada para <strong>${correo}</strong> con rol <strong>${rol}</strong> y paquete <strong>${paquete.toUpperCase()}</strong>. Ruta prevista: <code>${destino}</code> (se creará en los siguientes pasos).`;
+    });
+  </script>
+</body>
+</html>
