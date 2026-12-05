@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Docente / Asesor — PIC</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../../assets/css/base.css" />
+</head>
+<body>
+  <main class="pic-container">
+    <!-- Barra superior -->
+    <section class="pic-card" style="margin-bottom: 20px;">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+        <div>
+          <span class="pic-badge pic-badge-ok">Panel Docente / Asesor</span>
+          <h1 style="margin-top: 8px; margin-bottom: 4px;">Gestión de clase, boleta y comunicación</h1>
+          <p id="infoSesionDocente" class="pic-muted" style="margin: 0;">Cargando sesión de prueba...</p>
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <a class="pic-btn pic-btn-secondary" href="../../acceso.html">Cambiar rol / paquete</a>
+          <a class="pic-btn pic-btn-secondary" href="../../index.html">Inicio</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Doble capa: Control diario vs Publicación oficial a boleta -->
+    <div class="pic-grid pic-grid-2" style="margin-bottom: 20px;">
+      <section class="pic-card">
+        <span class="pic-badge">Capa 1 · Control / Borrador</span>
+        <h2 style="margin-top: 10px;">Libreta de seguimiento y asistencia</h2>
+        <p class="pic-muted">
+          Registra avances y faltas sin modificar aún la boleta oficial. Útil para el día a día del grupo.
+        </p>
+
+        <div class="pic-field">
+          <label for="alumnoControl">Alumno</label>
+          <input id="alumnoControl" type="text" value="Alumno Demo 01" />
+        </div>
+
+        <div class="pic-grid pic-grid-2">
+          <div class="pic-field">
+            <label for="faltasAlumno">Faltas acumuladas en la materia</label>
+            <input id="faltasAlumno" type="number" min="0" value="1" />
+          </div>
+          <div class="pic-field">
+            <label for="notaBorrador">Nota rápida de seguimiento (0–10)</label>
+            <input id="notaBorrador" type="number" min="0" max="10" step="0.1" value="8.5" />
+          </div>
+        </div>
+
+        <button id="btnGuardarControl" class="pic-btn pic-btn-secondary" type="button">Guardar en borrador</button>
+        <p id="estadoControl" class="pic-muted" style="margin-top: 12px;"></p>
+      </section>
+
+      <section class="pic-card">
+        <span class="pic-badge pic-badge-warn">Capa 2 · Oficial + Aclaraciones</span>
+        <h2 style="margin-top: 10px;">Publicar calificaciones y horario</h2>
+        <p class="pic-muted">
+          Calcula por rubros, envía aviso/correo al alumno y fija el horario en que atenderás aclaraciones.
+        </p>
+
+        <div class="pic-grid pic-grid-2">
+          <div class="pic-field">
+            <label for="califTareas">Tareas (30%)</label>
+            <input id="califTareas" type="number" min="0" max="10" step="0.1" value="9.0" />
+          </div>
+          <div class="pic-field">
+            <label for="califExamen">Examen (70%)</label>
+            <input id="califExamen" type="number" min="0" max="10" step="0.1" value="8.0" />
+          </div>
+        </div>
+
+        <div class="pic-field">
+          <label for="rubricaDocente">Rúbrica / anotación del docente</label>
+          <input id="rubricaDocente" type="text" value="Buen dominio de conceptos; reforzar resolución de casos prácticos." />
+        </div>
+
+        <div class="pic-field">
+          <label for="horarioAclaraciones">Aviso de horario para aclaraciones de calificaciones</label>
+          <input id="horarioAclaraciones" type="text" value="Viernes 13 de 16:00 a 18:00 atiendo aclaraciones por el portal." />
+        </div>
+
+        <button id="btnPublicarBoleta" class="pic-btn pic-btn-primary" type="button">Publicar a boleta y notificar</button>
+        <p id="estadoPublicacion" class="pic-muted" style="margin-top: 12px;"></p>
+      </section>
+    </div>
+
+    <!-- Tareas estilo Teams, Muro y Chat -->
+    <div class="pic-grid pic-grid-3">
+      <section class="pic-card">
+        <h3>Tareas estilo Teams</h3>
+        <p class="pic-muted">Crea asignaciones con fecha límite y reglas permitidas por Dirección.</p>
+        <div class="pic-field">
+          <label for="tituloTarea">Título de la asignación</label>
+          <input id="tituloTarea" type="text" placeholder="Ej. Guía de estudio Parcial 1" />
+        </div>
+        <div class="pic-field">
+          <label for="fechaEntrega">Fecha y hora límite</label>
+          <input id="fechaEntrega" type="datetime-local" />
+        </div>
+        <button id="btnCrearTarea" class="pic-btn pic-btn-accent" type="button">Publicar asignación</button>
+        <ul id="listaTareasDocente" class="pic-muted" style="padding-left: 18px; margin-top: 12px;"></ul>
+      </section>
+
+      <section class="pic-card">
+        <h3>Muro del grupo / materia</h3>
+        <p class="pic-muted">Avisos generales del grupo, recordatorios y horarios.</p>
+        <div class="pic-field">
+          <label for="mensajeMuro">Nuevo aviso en el muro</label>
+          <textarea id="mensajeMuro" rows="2" placeholder="Ej. Recuerden revisar el material antes de la sesión..."></textarea>
+        </div>
+        <button id="btnPublicarMuro" class="pic-btn pic-btn-secondary" type="button">Publicar en muro</button>
+        <ul id="listaMuroDocente" class="pic-muted" style="padding-left: 18px; margin-top: 12px;"></ul>
+      </section>
+
+      <section class="pic-card">
+        <h3>Chat directo y de materia</h3>
+        <p class="pic-muted">Siempre disponible para comunicación rápida (1 a 1, grupo o Dirección).</p>
+        <div class="pic-field">
+          <label for="textoChatDocente">Mensaje</label>
+          <input id="textoChatDocente" type="text" placeholder="Escribe un mensaje..." />
+        </div>
+        <button id="btnEnviarChatDocente" class="pic-btn pic-btn-primary" type="button">Enviar mensaje</button>
+        <ul id="listaChatDocente" class="pic-muted" style="padding-left: 18px; margin-top: 12px;"></ul>
+      </section>
+    </div>
+  </main>
+
+  <script type="module">
+    import { PIC_CONFIG, construirAvisoCalificacion } from '../../assets/js/config.js';
+    import { calcularCalificacionPeriodo, evaluarFaltasAlumno } from '../../assets/js/grading-engine.js';
+
+    const sesionRaw = sessionStorage.getItem('pic_sesion_demo');
+    const sesion = sesionRaw ? JSON.parse(sesionRaw) : {
+      correo: 'docente@demo.edu.mx',
+      rol: 'docente',
+      paquete: PIC_CONFIG.plantelDemo.plan
+    };
+
+    document.getElementById('infoSesionDocente').innerHTML =
+      `Docente: <strong>${sesion.correo}</strong> · Rol: <strong>${sesion.rol}</strong> · Paquete: <span class="pic-badge pic-badge-ok">${(sesion.paquete || 'base').toUpperCase()}</span>`;
+
+    const reglasGuardadasRaw = localStorage.getItem('pic_reglas_ciclo_demo');
+    const reglasCiclo = reglasGuardadasRaw ? JSON.parse(reglasGuardadasRaw) : {
+      modoFaltas: 'ambos',
+      limiteMateria: 3,
+      limiteTotal: 15
+    };
+
+    document.getElementById('btnGuardarControl').addEventListener('click', () => {
+      const alumno = document.getElementById('alumnoControl').value.trim() || 'Alumno';
+      const faltas = Number(document.getElementById('faltasAlumno').value) || 0;
+      const nota = Number(document.getElementById('notaBorrador').value) || 0;
+
+      const evalFaltas = evaluarFaltasAlumno(reglasCiclo, faltas, faltas);
+      const registroControl = { alumno, faltas, nota, evalFaltas, actualizadoEn: new Date().toISOString() };
+      localStorage.setItem('pic_control_borrador_demo', JSON.stringify(registroControl));
+
+      const alertaTexto = evalFaltas.excedeLimite
+        ? '<span class="pic-badge pic-badge-danger">Alerta de faltas</span>'
+        : '<span class="pic-badge pic-badge-ok">Dentro del límite</span>';
+
+      document.getElementById('estadoControl').innerHTML =
+        `Borrador guardado para <strong>${alumno}</strong> (Nota: <strong>${nota}</strong>, Faltas: <strong>${faltas}</strong>) · ${alertaTexto}`;
+    });
+
+    document.getElementById('btnPublicarBoleta').addEventListener('click', () => {
+      const t = Number(document.getElementById('califTareas').value) || 0;
+      const e = Number(document.getElementById('califExamen').value) || 0;
+      const rubrica = document.getElementById('rubricaDocente').value.trim();
+      const horario = document.getElementById('horarioAclaraciones').value.trim();
+
+      const califFinalPeriodo = calcularCalificacionPeriodo([
+        { calificacion: t, pesoRubro: 30 },
+        { calificacion: e, pesoRubro: 70 }
+      ]);
+
+      const boletaPublicada = {
+        materia: 'Materia Demo',
+        periodo: 1,
+        rubros: [
+          { nombre: 'Tareas', peso: 30, calificacion: t },
+          { nombre: 'Examen', peso: 70, calificacion: e }
+        ],
+        calificacionPeriodo: califFinalPeriodo,
+        rubrica,
+        horarioAclaraciones: horario,
+        estado: 'pendiente_alumno',
+        publicadaEn: new Date().toISOString()
+      };
+
+      localStorage.setItem('pic_boleta_publicada_demo', JSON.stringify(boletaPublicada));
+
+      const aviso = construirAvisoCalificacion({
+        alumnoCorreo: 'alumno@demo.edu.mx',
+        alumnoNombre: 'Alumno Demo 01',
+        materiaNombre: 'Materia Demo',
+        periodo: 1
+      });
+
+      document.getElementById('estadoPublicacion').innerHTML =
+        `Publicada en boleta: <strong>${califFinalPeriodo}</strong>. Aviso preparado (${aviso.canal}) y horario fijado: <em>"${horario}"</em>.`;
+    });
+
+    document.getElementById('btnCrearTarea').addEventListener('click', () => {
+      const titulo = document.getElementById('tituloTarea').value.trim();
+      const fecha = document.getElementById('fechaEntrega').value || 'Sin fecha definida';
+      if (!titulo) return;
+      const li = document.createElement('li');
+      li.innerHTML = `<strong>${titulo}</strong> — Límite: ${fecha}`;
+      document.getElementById('listaTareasDocente').prepend(li);
+      document.getElementById('tituloTarea').value = '';
+    });
+
+    document.getElementById('btnPublicarMuro').addEventListener('click', () => {
+      const msg = document.getElementById('mensajeMuro').value.trim();
+      if (!msg) return;
+      const li = document.createElement('li');
+      li.textContent = msg;
+      document.getElementById('listaMuroDocente').prepend(li);
+      document.getElementById('mensajeMuro').value = '';
+    });
+
+    document.getElementById('btnEnviarChatDocente').addEventListener('click', () => {
+      const txt = document.getElementById('textoChatDocente').value.trim();
+      if (!txt) return;
+      const li = document.createElement('li');
+      li.innerHTML = `<strong>Docente:</strong> ${txt}`;
+      document.getElementById('listaChatDocente').appendChild(li);
+      document.getElementById('textoChatDocente').value = '';
+    });
+  </script>
+</body>
+</html>
