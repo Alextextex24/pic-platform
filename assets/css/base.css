@@ -1,0 +1,178 @@
+/* Estilos base limpios y modulares para {PIC} */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--pic-bg);
+  color: var(--pic-text);
+  font-family: var(--pic-font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  margin-top: 0;
+  font-family: var(--pic-font-display);
+  color: var(--pic-text);
+  line-height: 1.25;
+}
+
+.pic-container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.pic-card {
+  background: var(--pic-surface);
+  border: 1px solid var(--pic-border);
+  border-radius: var(--pic-radius-md);
+  padding: 20px;
+  box-shadow: var(--pic-shadow);
+}
+
+.pic-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.pic-grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.pic-grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+/* Botones */
+.pic-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--pic-radius-sm);
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.pic-btn-primary {
+  background-color: var(--pic-primary);
+  color: #ffffff;
+}
+
+.pic-btn-primary:hover {
+  background-color: var(--pic-primary-dark);
+}
+
+.pic-btn-accent {
+  background-color: var(--pic-accent);
+  color: #ffffff;
+}
+
+.pic-btn-secondary {
+  background-color: var(--pic-surface-alt);
+  color: var(--pic-text);
+  border-color: var(--pic-border);
+}
+
+/* Etiquetas / Badges de estado y condición académica */
+.pic-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background-color: var(--pic-surface-alt);
+  color: var(--pic-text-muted);
+  border: 1px solid var(--pic-border);
+}
+
+.pic-badge-ok {
+  background-color: #dcfce7;
+  color: var(--pic-ok);
+  border-color: #bbf7d0;
+}
+
+.pic-badge-warn {
+  background-color: #fef3c7;
+  color: var(--pic-warn);
+  border-color: #fde68a;
+}
+
+.pic-badge-danger {
+  background-color: #fee2e2;
+  color: var(--pic-danger);
+  border-color: #fecaca;
+}
+
+/* Tablas limpias */
+.pic-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--pic-border);
+  border-radius: var(--pic-radius-sm);
+  background: var(--pic-surface);
+}
+
+.pic-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.pic-table th,
+.pic-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--pic-border);
+}
+
+.pic-table th {
+  background-color: var(--pic-surface-alt);
+  font-weight: 600;
+}
+
+.pic-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Formularios básicos */
+.pic-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.pic-field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.pic-field input,
+.pic-field select,
+.pic-field textarea {
+  padding: 10px 12px;
+  border-radius: var(--pic-radius-sm);
+  border: 1px solid var(--pic-border);
+  background: var(--pic-surface);
+  color: var(--pic-text);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.pic-muted {
+  color: var(--pic-text-muted);
+  font-size: 0.9rem;
+}
