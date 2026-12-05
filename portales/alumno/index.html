@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alumno — PIC</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../../assets/css/base.css" />
+</head>
+<body>
+  <main class="pic-container">
+    <!-- Barra superior -->
+    <section class="pic-card" style="margin-bottom: 20px;">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+        <div>
+          <span class="pic-badge pic-badge-ok">Panel Alumno</span>
+          <h1 style="margin-top: 8px; margin-bottom: 4px;">Mi carga, boleta y comunicación</h1>
+          <p id="infoSesionAlumno" class="pic-muted" style="margin: 0;">Cargando sesión de prueba...</p>
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <a class="pic-btn pic-btn-secondary" href="../../acceso.html">Cambiar rol / paquete</a>
+          <a class="pic-btn pic-btn-secondary" href="../../index.html">Inicio</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Carga académica + Faltas -->
+    <div class="pic-grid pic-grid-2" style="margin-bottom: 20px;">
+      <section class="pic-card">
+        <h2>Carga de materias y seriación</h2>
+        <p class="pic-muted">Revisa tus materias del ciclo, su condición académica y acepta tu carga.</p>
+
+        <div class="pic-table-wrap" style="margin-bottom: 14px;">
+          <table class="pic-table">
+            <thead>
+              <tr>
+                <th>Materia</th>
+                <th>Estado</th>
+                <th>Etiqueta</th>
+              </tr>
+            </thead>
+            <tbody id="tablaCargaAlumno">
+              <tr>
+                <td>Fundamentos de Programación</td>
+                <td><span class="pic-badge pic-badge-ok">Disponible</span></td>
+                <td><span class="pic-badge">Ordinario</span></td>
+              </tr>
+              <tr>
+                <td>Bases de Datos I (Seriada)</td>
+                <td><span class="pic-badge pic-badge-ok">Disponible</span></td>
+                <td><span class="pic-badge pic-badge-warn">Recurse</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <button id="btnAceptarCarga" class="pic-btn pic-btn-primary" type="button">Aceptar carga académica</button>
+        <span id="estadoCarga" class="pic-muted" style="margin-left: 10px;"></span>
+      </section>
+
+      <section class="pic-card">
+        <h2>Control de faltas</h2>
+        <p class="pic-muted">Seguimiento de inasistencias frente a los límites configurados por Dirección.</p>
+        <div id="resumenFaltasAlumno" class="pic-muted">Cargando faltas...</div>
+      </section>
+    </div>
+
+    <!-- Calificaciones oficiales, rúbricas y flujo de Aceptar / Aclaración -->
+    <section class="pic-card" style="margin-bottom: 20px;">
+      <h2>Calificaciones publicadas y aclaración</h2>
+      <p class="pic-muted">
+        Consulta el desglose por rubros y la rúbrica/anotación del docente. Si no respondes a tiempo, se aplica auto-aceptación según regla del ciclo.
+      </p>
+
+      <div id="detalleBoletaAlumno" class="pic-muted" style="margin-bottom: 14px;">
+        Aún no hay boleta publicada en esta sesión de prueba. Puedes publicar una desde el panel de Docente.
+      </div>
+
+      <div id="panelAclaracion" style="display: none; border-top: 1px solid var(--pic-border); padding-top: 14px;">
+        <h3>Solicitar aclaración de calificación</h3>
+        <div class="pic-field">
+          <label for="rubroDuda">Rubro(s) con duda</label>
+          <select id="rubroDuda">
+            <option value="Tareas">Tareas</option>
+            <option value="Examen">Examen</option>
+            <option value="Ambos rubros">Ambos rubros</option>
+          </select>
+        </div>
+        <div class="pic-field">
+          <label for="comentarioAclaracion">Detalle de tu duda (tras revisar la rúbrica y horario del docente)</label>
+          <textarea id="comentarioAclaracion" rows="2" placeholder="Escribe con claridad qué punto deseas revisar..."></textarea>
+        </div>
+        <button id="btnEnviarAclaracion" class="pic-btn pic-btn-accent" type="button">Enviar aclaración y abrir chat</button>
+      </div>
+    </section>
+
+    <!-- Tareas estilo Teams, Muro y Chat -->
+    <div class="pic-grid pic-grid-3">
+      <section class="pic-card">
+        <h3>Tareas estilo Teams</h3>
+        <p class="pic-muted">Sube tu entrega o enlace de actividad antes de la fecha límite.</p>
+        <div class="pic-field">
+          <label for="entregaAlumno">Enlace o nota de entrega</label>
+          <input id="entregaAlumno" type="text" placeholder="Ej. https://drive.google.com/... o entrega lista" />
+        </div>
+        <button id="btnEntregarTarea" class="pic-btn pic-btn-primary" type="button">Enviar entrega</button>
+        <ul id="listaEntregasAlumno" class="pic-muted" style="padding-left: 18px; margin-top: 12px;"></ul>
+      </section>
+
+      <section class="pic-card">
+        <h3>Muro del grupo</h3>
+        <p class="pic-muted">Avisos importantes y horarios publicados por tus docentes.</p>
+        <ul id="listaMuroAlumno" class="pic-muted" style="padding-left: 18px;">
+          <li>Bienvenido a tu espacio en PIC.</li>
+        </ul>
+      </section>
+
+      <section class="pic-card">
+        <h3>Chat siempre abierto</h3>
+        <p class="pic-muted">Habla 1 a 1 con tu docente, compañeros o en tu grupo/materia.</p>
+        <div class="pic-field">
+          <label for="textoChatAlumno">Mensaje</label>
+          <input id="textoChatAlumno" type="text" placeholder="Escribe un mensaje..." />
+        </div>
+        <button id="btnEnviarChatAlumno" class="pic-btn pic-btn-secondary" type="button">Enviar</button>
+        <ul id="listaChatAlumno" class="pic-muted" style="padding-left: 18px; margin-top: 12px;"></ul>
+      </section>
+    </div>
+  </main>
+
+  <script type="module">
+    import { PIC_CONFIG } from '../../assets/js/config.js';
+    import { evaluarFaltasAlumno } from '../../assets/js/grading-engine.js';
+
+    const sesionRaw = sessionStorage.getItem('pic_sesion_demo');
+    const sesion = sesionRaw ? JSON.parse(sesionRaw) : {
+      correo: 'alumno@demo.edu.mx',
+      rol: 'alumno',
+      paquete: PIC_CONFIG.plantelDemo.plan
+    };
+
+    document.getElementById('infoSesionAlumno').innerHTML =
+      `Alumno: <strong>${sesion.correo}</strong> · Rol: <strong>${sesion.rol}</strong> · Paquete: <span class="pic-badge pic-badge-ok">${(sesion.paquete || 'base').toUpperCase()}</span>`;
+
+    const reglasRaw = localStorage.getItem('pic_reglas_ciclo_demo');
+    const reglas = reglasRaw ? JSON.parse(reglasRaw) : { modoFaltas: 'ambos', limiteMateria: 3, limiteTotal: 15 };
+
+    const controlRaw = localStorage.getItem('pic_control_borrador_demo');
+    const control = controlRaw ? JSON.parse(controlRaw) : { faltas: 1 };
+    const evalFaltas = evaluarFaltasAlumno(reglas, control.faltas || 0, control.faltas || 0);
+
+    document.getElementById('resumenFaltasAlumno').innerHTML = `
+      <p>Faltas registradas en la materia: <strong>${evalFaltas.faltasMateria}</strong> (Límite materia: <strong>${reglas.limiteMateria}</strong>)</p>
+      <p>Faltas acumuladas en total: <strong>${evalFaltas.faltasTotales}</strong> (Límite total: <strong>${reglas.limiteTotal}</strong>)</p>
+      <span class="pic-badge ${evalFaltas.excedeLimite ? 'pic-badge-danger' : 'pic-badge-ok'}">
+        ${evalFaltas.excedeLimite ? 'Alerta: límite de faltas superado' : 'Asistencia dentro del rango'}
+      </span>
+    `;
+
+    document.getElementById('btnAceptarCarga').addEventListener('click', () => {
+      document.getElementById('estadoCarga').innerHTML =
+        `<span class="pic-badge pic-badge-ok">Carga aceptada</span>`;
+    });
+
+    const boletaRaw = localStorage.getItem('pic_boleta_publicada_demo');
+    const detalleBoleta = document.getElementById('detalleBoletaAlumno');
+    const panelAclaracion = document.getElementById('panelAclaracion');
+
+    if (boletaRaw) {
+      const boleta = JSON.parse(boletaRaw);
+      const rubrosTexto = (boleta.rubros || [])
+        .map(r => `<li><strong>${r.nombre}</strong> (${r.peso}%): <strong>${r.calificacion}</strong></li>`)
+        .join('');
+
+      detalleBoleta.innerHTML = `
+        <p><strong>${boleta.materia}</strong> · Periodo ${boleta.periodo} · Calificación del periodo: <span class="pic-badge pic-badge-ok">${boleta.calificacionPeriodo}</span> · Estado: <strong id="estadoBoletaTexto">${boleta.estado}</strong></p>
+        <ul style="padding-left: 18px; margin: 8px 0;">${rubrosTexto}</ul>
+        <p><strong>Rúbrica / anotación del docente:</strong> ${boleta.rubrica || 'Sin anotación'}</p>
+        <p><strong>Horario de aclaraciones:</strong> ${boleta.horarioAclaraciones || 'Por confirmar'}</p>
+        <div style="display: flex; gap: 10px; margin-top: 12px;">
+          <button id="btnAceptarCalif" class="pic-btn pic-btn-primary" type="button">Aceptar calificación</button>
+          <button id="btnAbrirAclaracion" class="pic-btn pic-btn-secondary" type="button">Solicitar aclaración</button>
+        </div>
+      `;
+
+      document.getElementById('btnAceptarCalif').addEventListener('click', () => {
+        boleta.estado = 'aceptada';
+        localStorage.setItem('pic_boleta_publicada_demo', JSON.stringify(boleta));
+        document.getElementById('estadoBoletaTexto').textContent = 'aceptada';
+        panelAclaracion.style.display = 'none';
+      });
+
+      document.getElementById('btnAbrirAclaracion').addEventListener('click', () => {
+        panelAclaracion.style.display = 'block';
+      });
+    }
+
+    document.getElementById('btnEnviarAclaracion').addEventListener('click', () => {
+      const rubro = document.getElementById('rubroDuda').value;
+      const comentario = document.getElementById('comentarioAclaracion').value.trim();
+      if (!comentario) return;
+
+      const boletaActual = JSON.parse(localStorage.getItem('pic_boleta_publicada_demo') || '{}');
+      boletaActual.estado = 'en_aclaracion';
+      localStorage.setItem('pic_boleta_publicada_demo', JSON.stringify(boletaActual));
+      const estadoElem = document.getElementById('estadoBoletaTexto');
+      if (estadoElem) estadoElem.textContent = 'en_aclaracion';
+
+      const li = document.createElement('li');
+      li.innerHTML = `<strong>Aclaración (${rubro}):</strong> ${comentario}`;
+      document.getElementById('listaChatAlumno').appendChild(li);
+      document.getElementById('comentarioAclaracion').value = '';
+    });
+
+    document.getElementById('btnEntregarTarea').addEventListener('click', () => {
+      const val = document.getElementById('entregaAlumno').value.trim();
+      if (!val) return;
+      const li = document.createElement('li');
+      li.textContent = val;
+      document.getElementById('listaEntregasAlumno').prepend(li);
+      document.getElementById('entregaAlumno').value = '';
+    });
+
+    document.getElementById('btnEnviarChatAlumno').addEventListener('click', () => {
+      const txt = document.getElementById('textoChatAlumno').value.trim();
+      if (!txt) return;
+      const li = document.createElement('li');
+      li.innerHTML = `<strong>Alumno:</strong> ${txt}`;
+      document.getElementById('listaChatAlumno').appendChild(li);
+      document.getElementById('textoChatAlumno').value = '';
+    });
+  </script>
+</body>
+</html>
