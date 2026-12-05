@@ -1,0 +1,28 @@
+/* Identidad visual base de PIC (separada de PICNEAS y adaptable por plantel) */
+:root {
+  --pic-bg: #f4f7fb;
+  --pic-surface: #ffffff;
+  --pic-surface-alt: #eef3f9;
+  --pic-border: #d6e0ec;
+
+  --pic-primary: #1d4ed8;
+  --pic-primary-dark: #15389c;
+  --pic-accent: #0d9488;
+  --pic-accent-soft: #ccfbf1;
+
+  --pic-text: #0f172a;
+  --pic-text-muted: #475569;
+
+  --pic-ok: #15803d;
+  --pic-warn: #b45309;
+  --pic-danger: #b91c1c;
+
+  --pic-radius-sm: 8px;
+  --pic-radius-md: 14px;
+  --pic-radius-lg: 20px;
+  --pic-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+
+  --pic-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --pic-font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --pic-font-mono: 'JetBrains Mono', monospace;
+}
