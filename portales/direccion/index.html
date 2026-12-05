@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dirección / Coordinación — PIC</title>
+  <link rel="stylesheet" href="../../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../../assets/css/base.css" />
+</head>
+<body>
+  <main class="pic-container">
+    <!-- Barra superior -->
+    <section class="pic-card" style="margin-bottom: 20px;">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;">
+        <div>
+          <span class="pic-badge pic-badge-ok">Panel Dirección / Máster</span>
+          <h1 style="margin-top: 8px; margin-bottom: 4px;">Configuración académica y control del plantel</h1>
+          <p id="infoSesion" class="pic-muted" style="margin: 0;">Cargando sesión de prueba...</p>
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <a class="pic-btn pic-btn-secondary" href="../../acceso.html">Cambiar rol / paquete</a>
+          <a class="pic-btn pic-btn-secondary" href="../../index.html">Inicio</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reglas del ciclo y evaluación -->
+    <div class="pic-grid pic-grid-2" style="margin-bottom: 20px;">
+      <section class="pic-card">
+        <h2>Periodos, rubros y ventanas</h2>
+        <p class="pic-muted">Define cuántos periodos tiene el ciclo (1 a 5), los rubros base y la apertura de captura oficial.</p>
+
+        <div class="pic-field">
+          <label for="numPeriodos">Número de periodos en el ciclo (1 a 5)</label>
+          <select id="numPeriodos">
+            <option value="1">1 periodo</option>
+            <option value="2">2 periodos</option>
+            <option value="3" selected>3 periodos</option>
+            <option value="4">4 periodos</option>
+            <option value="5">5 periodos</option>
+          </select>
+        </div>
+
+        <div class="pic-field">
+          <label for="rubrosBase">Rubros base (separados por coma)</label>
+          <input id="rubrosBase" type="text" value="Tareas, Proyectos, Examen" />
+        </div>
+
+        <div class="pic-field">
+          <label for="permisoRubros">Flexibilidad para docentes en rubros y pesos</label>
+          <select id="permisoRubros">
+            <option value="libre">Pueden ajustar pesos, renombrar, agregar o quitar</option>
+            <option value="pesos_y_subrubros">Solo ajustar pesos internos y sub-rubros</option>
+            <option value="estricto">Estricto según catálogo de Dirección</option>
+          </select>
+        </div>
+
+        <div class="pic-field">
+          <label for="estadoVentana">Ventana de captura a boleta oficial</label>
+          <select id="estadoVentana">
+            <option value="cerrada">Cerrada (docentes solo en control/borrador)</option>
+            <option value="abierta">Abierta (habilitada para subir a boleta y avisar aclaraciones)</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="pic-card">
+        <h2>Faltas, reprobación y entregas</h2>
+        <p class="pic-muted">Establece límites de inasistencia, consecuencias académicas y reglas de entregas estilo Teams.</p>
+
+        <div class="pic-field">
+          <label for="modoFaltas">Regla de control de faltas</label>
+          <select id="modoFaltas">
+            <option value="materia">Límite por materia</option>
+            <option value="total">Límite total del ciclo</option>
+            <option value="ambos" selected>Ambos (por materia y total)</option>
+          </select>
+        </div>
+
+        <div class="pic-grid pic-grid-2">
+          <div class="pic-field">
+            <label for="limiteMateria">Máx. faltas por materia</label>
+            <input id="limiteMateria" type="number" min="0" value="3" />
+          </div>
+          <div class="pic-field">
+            <label for="limiteTotal">Máx. faltas en total</label>
+            <input id="limiteTotal" type="number" min="0" value="15" />
+          </div>
+        </div>
+
+        <div class="pic-field">
+          <label for="consecuenciaReprobacion">Consecuencia al reprobar materia / seriación</label>
+          <select id="consecuenciaReprobacion">
+            <option value="recurso">Recursar materia (etiqueta "Recurse" al aprobar)</option>
+            <option value="extraordinario">Ir a extraordinario (etiqueta "Extraordinario" al aprobar)</option>
+            <option value="bloqueo_ciclo">Bloquear avance del siguiente ciclo por seriación</option>
+          </select>
+        </div>
+
+        <div class="pic-field">
+          <label for="permisoFechasEntrega">Fechas de entrega y prórrogas (estilo Teams)</label>
+          <select id="permisoFechasEntrega">
+            <option value="docente_ajusta">El docente define reglas y puede actualizar fechas</option>
+            <option value="direccion_valida">El docente propone y Dirección valida cambios de fecha</option>
+            <option value="fecha_fija">Fechas fijas definidas por calendario escolar</option>
+          </select>
+        </div>
+      </section>
+    </div>
+
+    <!-- Módulos según paquete -->
+    <section class="pic-card" style="margin-bottom: 20px;">
+      <h2>Módulos activos según paquete contratado</h2>
+      <p class="pic-muted">Refleja el paquete seleccionado en acceso (Base, Intermedio o PRO) y permite revisar qué funciones están encendidas.</p>
+      <div id="listaModulos" class="pic-grid pic-grid-3" style="margin-top: 12px;"></div>
+    </section>
+
+    <!-- Guardar reglas -->
+    <section class="pic-card">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px;">
+        <button id="btnGuardarReglas" class="pic-btn pic-btn-primary" type="button">Guardar reglas del ciclo</button>
+        <span id="mensajeGuardado" class="pic-muted"></span>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { PIC_CONFIG } from '../../assets/js/config.js';
+    import { resolverModulosPlantel } from '../../assets/js/packages.js';
+
+    const sesionRaw = sessionStorage.getItem('pic_sesion_demo');
+    const sesion = sesionRaw ? JSON.parse(sesionRaw) : {
+      correo: 'direccion@demo.edu.mx',
+      rol: 'direccion',
+      paquete: PIC_CONFIG.plantelDemo.plan,
+      modulos: resolverModulosPlantel(PIC_CONFIG.plantelDemo.plan)
+    };
+
+    const modulosEfectivos = sesion.modulos || resolverModulosPlantel(sesion.paquete || 'base');
+
+    document.getElementById('infoSesion').innerHTML =
+      `Usuario: <strong>${sesion.correo}</strong> · Rol: <strong>${sesion.rol}</strong> · Paquete activo: <span class="pic-badge pic-badge-ok">${(sesion.paquete || 'base').toUpperCase()}</span>`;
+
+    const contenedorModulos = document.getElementById('listaModulos');
+    const etiquetasModulos = {
+      cargaSeriacion: 'Carga y seriación',
+      asistencia: 'Control de asistencia',
+      calificacionesAclaracion: 'Boleta y aclaraciones',
+      tareasTeams: 'Tareas estilo Teams',
+      muroGrupo: 'Muro por grupo/materia',
+      chats: 'Chats 1 a 1 y grupales',
+      proEventosQr: '[PRO] Eventos QR + CSV',
+      proCredencial: '[PRO] Credencial digital',
+      proEncuestas: '[PRO] Encuestas en vivo',
+      proConsulta: '[PRO] Vista consulta/auditor',
+      proComunidad: '[PRO] Dinámicas comunitarias'
+    };
+
+    Object.entries(etiquetasModulos).forEach(([clave, titulo]) => {
+      const activo = Boolean(modulosEfectivos[clave]);
+      const card = document.createElement('div');
+      card.className = 'pic-card';
+      card.style.padding = '14px';
+      card.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+          <strong>${titulo}</strong>
+          <span class="pic-badge ${activo ? 'pic-badge-ok' : ''}">${activo ? 'Activo' : 'Inactivo'}</span>
+        </div>
+      `;
+      contenedorModulos.appendChild(card);
+    });
+
+    document.getElementById('btnGuardarReglas').addEventListener('click', () => {
+      const reglas = {
+        numPeriodos: Number(document.getElementById('numPeriodos').value),
+        rubrosBase: document.getElementById('rubrosBase').value.split(',').map(s => s.trim()).filter(Boolean),
+        permisoRubros: document.getElementById('permisoRubros').value,
+        estadoVentana: document.getElementById('estadoVentana').value,
+        modoFaltas: document.getElementById('modoFaltas').value,
+        limiteMateria: Number(document.getElementById('limiteMateria').value),
+        limiteTotal: Number(document.getElementById('limiteTotal').value),
+        consecuenciaReprobacion: document.getElementById('consecuenciaReprobacion').value,
+        permisoFechasEntrega: document.getElementById('permisoFechasEntrega').value,
+        actualizadoEn: new Date().toISOString()
+      };
+
+      localStorage.setItem('pic_reglas_ciclo_demo', JSON.stringify(reglas));
+      document.getElementById('mensajeGuardado').innerHTML =
+        `<span class="pic-badge pic-badge-ok">Guardado</span> Reglas del ciclo actualizadas (${reglas.numPeriodos} periodos · ventana ${reglas.estadoVentana}).`;
+    });
+  </script>
+</body>
+</html>
