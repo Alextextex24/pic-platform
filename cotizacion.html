@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cotizador — PIC</title>
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/pro-theme.css" />
+</head>
+<body>
+  <main class="pic-container" style="max-width: 820px;">
+    <div class="pic-no-print" style="display: flex; gap: 10px; margin-bottom: 16px;">
+      <a class="pic-btn pic-btn-secondary" href="index.html">← Volver al inicio</a>
+      <a class="pic-btn pic-btn-secondary" href="acceso.html">Ir a acceso</a>
+    </div>
+
+    <section class="pic-card">
+      <span class="pic-pro-badge">Cotizador de referencia · PIC</span>
+      <h1 style="margin-top: 10px; margin-bottom: 6px;">Estimación por paquete y volumen escolar</h1>
+      <p class="pic-muted">
+        Herramienta base para simular propuestas a planteles. Los montos de referencia son editables en el código conforme definas tus tarifas finales.
+      </p>
+
+      <div class="pic-grid pic-grid-2">
+        <div class="pic-field">
+          <label for="paqueteCot">Paquete</label>
+          <select id="paqueteCot">
+            <option value="base">Base (operación académica esencial)</option>
+            <option value="intermedio">Intermedio (reglas ampliadas + consulta)</option>
+            <option value="pro" selected>PRO (eventos QR/CSV, credencial, encuestas, comunidad)</option>
+          </select>
+        </div>
+
+        <div class="pic-field">
+          <label for="numAlumnos">Número aproximado de alumnos activos</label>
+          <input id="numAlumnos" type="number" min="10" step="10" value="250" />
+        </div>
+      </div>
+
+      <div class="pic-grid pic-grid-2">
+        <div class="pic-field">
+          <label for="modalidadCobro">Modalidad de contratación</label>
+          <select id="modalidadCobro">
+            <option value="mensual">Mensual</option>
+            <option value="ciclo" selected>Por ciclo escolar</option>
+            <option value="anual">Anual</option>
+          </select>
+        </div>
+
+        <div class="pic-field">
+          <label for="implementacionInicial">¿Incluir acompañamiento de arranque y carga inicial?</label>
+          <select id="implementacionInicial">
+            <option value="no">No por ahora</option>
+            <option value="si" selected>Sí, arranque y configuración inicial</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="pic-card" style="background: var(--pic-surface-alt); margin-top: 14px;">
+        <h3 style="margin-bottom: 8px;">Resumen estimado</h3>
+        <p id="detalleCotizacion" style="margin: 0 0 12px 0;">Calculando...</p>
+        <button class="pic-btn pic-btn-secondary pic-no-print" type="button" onclick="window.print()">
+          Imprimir o guardar como PDF
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    /* Tarifas de referencia editables: ajústalas cuando cierres tu estructura comercial */
+    const TARIFA_POR_ALUMNO = {
+      base: 25,
+      intermedio: 40,
+      pro: 60
+    };
+
+    const FACTOR_MODALIDAD = {
+      mensual: 1,
+      ciclo: 4,
+      anual: 10
+    };
+
+    const COSTO_ARRANQUE = 1500;
+
+    const paqueteEl = document.getElementById('paqueteCot');
+    const alumnosEl = document.getElementById('numAlumnos');
+    const modalidadEl = document.getElementById('modalidadCobro');
+    const arranqueEl = document.getElementById('implementacionInicial');
+    const detalleEl = document.getElementById('detalleCotizacion');
+
+    function calcularCotizacion() {
+      const paquete = paqueteEl.value;
+      const alumnos = Math.max(0, Number(alumnosEl.value) || 0);
+      const modalidad = modalidadEl.value;
+      const incluyeArranque = arranqueEl.value === 'si';
+
+      const baseUnitaria = TARIFA_POR_ALUMNO[paquete] ?? TARIFA_POR_ALUMNO.base;
+      const factor = FACTOR_MODALIDAD[modalidad] ?? 1;
+      const subtotalPlan = alumnos * baseUnitaria * factor;
+      const extraArranque = incluyeArranque ? COSTO_ARRANQUE : 0;
+      const totalEstimado = subtotalPlan + extraArranque;
+
+      detalleEl.innerHTML = `
+        Paquete <strong>${paquete.toUpperCase()}</strong> · <strong>${alumnos}</strong> alumnos · Modalidad <strong>${modalidad}</strong><br />
+        Subtotal del plan: <strong>$${subtotalPlan.toLocaleString('es-MX')} MXN</strong>
+        ${incluyeArranque ? ` + Arranque inicial: <strong>$${extraArranque.toLocaleString('es-MX')} MXN</strong>` : ''}<br />
+        Total estimado de referencia: <span class="pic-badge pic-badge-ok">$${totalEstimado.toLocaleString('es-MX')} MXN</span>
+      `;
+    }
+
+    [paqueteEl, alumnosEl, modalidadEl, arranqueEl].forEach(el => {
+      el.addEventListener('input', calcularCotizacion);
+      el.addEventListener('change', calcularCotizacion);
+    });
+
+    calcularCotizacion();
+  </script>
+</body>
+</html>
